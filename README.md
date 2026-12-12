@@ -1,6 +1,6 @@
 <div align="center">
 
-# 💀 PIXEL2ASCII
+# PIXEL2ASCII
 
 **Transforme imagens, GIFs e vídeos em arte ASCII diretamente no terminal.**
 
