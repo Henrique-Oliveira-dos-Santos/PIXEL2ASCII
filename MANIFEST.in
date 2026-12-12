@@ -1,0 +1,8 @@
+include README.md
+include CHANGELOG.md
+include pyproject.toml
+include requirements.txt
+include pixel2ascii/_fastcore.pyx
+include pixel2ascii/_fastcore.c
+recursive-include tests *.py
+recursive-include assets *.md *.txt *.gif *.mp4

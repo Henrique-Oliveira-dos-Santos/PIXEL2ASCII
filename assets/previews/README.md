@@ -1,6 +1,8 @@
-# Demonstrações
+# Pré-visualizações
 
-Esta pasta contém GIFs e vídeos curtos recortados das gravações Android para mostrar o terminal do PIXEL2ASCII sem controles do aparelho.
+As animações GIF são usadas diretamente no README do repositório. Os arquivos MP4 correspondentes oferecem uma versão com maior qualidade.
 
-- `menu-skull.gif` / `menu-skull.mp4`: menu e caveira animada.
-- `animated-ascii.gif` / `animated-ascii.mp4`: prévia de mídia convertida para ASCII.
+Os dois vídeos foram recortados das gravações de tela fornecidas pelo autor, mantendo apenas a área do terminal Android/Termux e removendo a barra de status, o teclado virtual e os controles de navegação.
+
+- `menu-skull.gif` / `menu-skull.mp4`: menu com a caveira ASCII em movimento.
+- `animated-ascii.gif` / `animated-ascii.mp4`: prévia em loop de um GIF convertido para caracteres ASCII coloridos.
