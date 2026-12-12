@@ -1,113 +1,268 @@
+<!-- PIXEL2ASCII README -->
 <div align="center">
 
 # PIXEL2ASCII
 
-**Transforme imagens, GIFs e vídeos em arte ASCII diretamente no terminal.**
+### Imagens, GIFs e vídeos transformados em arte ASCII — direto no terminal.
 
-Python · Cython/C · OpenCV/C++ · NumPy  
-Android (Termux) · Linux · Windows
+<p>
+  <img src="https://img.shields.io/badge/versão-1.2.0-20C878?style=for-the-badge" alt="Versão 1.2.0">
+  <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+">
+  <img src="https://img.shields.io/badge/Plataformas-Windows%20%7C%20Linux%20%7C%20Termux-263238?style=for-the-badge" alt="Windows, Linux e Termux">
+</p>
+
+**Python · Cython/C · OpenCV/C++ · NumPy · Pillow · FFmpeg**
+
+[Recursos](#-recursos) · [Demonstrações](#-demonstrações) · [Instalação](#-instalação) · [Como usar](#-como-usar) · [Testes](#-testes)
 
 </div>
 
 ---
 
-## Demonstrações
+## ✨ Sobre o projeto
 
-As prévias abaixo foram recortadas das gravações feitas no Android para mostrar somente a área do terminal, sem a barra de status, o teclado ou os controles do celular.
+O **PIXEL2ASCII** converte imagens estáticas, GIFs e vídeos em composições feitas com caracteres. A aplicação tem uma interface interativa no terminal, opções de aparência e prévias animadas.
+
+Foi desenvolvido para funcionar em **Windows, Linux e Android por meio do Termux**. O processamento utiliza Python e pode aproveitar componentes nativos em C/C++ para acelerar algumas etapas.
+
+## 🚀 Recursos
+
+- 🖼️ Conversão de imagens para ASCII e exportação em TXT/PNG.
+- 🎞️ Conversão de GIFs com preservação da animação.
+- 🎥 Conversão de vídeos e exportação em TXT/PNG/MP4.
+- 🎨 Modos preto e branco, colorido e verde Matrix.
+- 🔠 Conjuntos de caracteres, largura de saída e FPS configuráveis.
+- ▶️ Prévia animada de GIFs e vídeos diretamente no terminal.
+- 💀 Menu com caveira ASCII animada e suporte a GIF personalizado em `assets/skull.gif`.
+- ⚡ Núcleo C/Cython e redimensionamento OpenCV/C++ opcionais.
+- 🔁 Alternativas em Python/NumPy quando os aceleradores nativos não estão disponíveis.
+
+## 🎬 Demonstrações
 
 ### Menu com caveira animada
 
 <p align="center">
-  <img src="assets/previews/menu-skull.gif" alt="Menu do PIXEL2ASCII com caveira ASCII animada" width="480">
+  <img src="assets/previews/menu-skull.gif" alt="Menu interativo com caveira ASCII animada" width="520">
 </p>
+<p align="center"><a href="assets/previews/menu-skull.mp4">Assistir à demonstração em MP4</a></p>
 
-<p align="center"><a href="assets/previews/menu-skull.mp4">Ver demonstração em MP4</a></p>
-
-### Prévia animada convertida para ASCII
+### Prévia de mídia convertida para ASCII
 
 <p align="center">
-  <img src="assets/previews/animated-ascii.gif" alt="Prévia animada de um GIF convertido em arte ASCII colorida no terminal" width="480">
+  <img src="assets/previews/animated-ascii.gif" alt="Animação convertida para arte ASCII colorida no terminal" width="520">
 </p>
+<p align="center"><a href="assets/previews/animated-ascii.mp4">Assistir à demonstração em MP4</a></p>
 
-<p align="center"><a href="assets/previews/animated-ascii.mp4">Ver demonstração em MP4</a></p>
+## 🧰 Tecnologias
 
----
-
-## O que o projeto faz
-
-O PIXEL2ASCII converte mídias em arte formada por caracteres e permite visualizar animações diretamente no terminal.
-
-- **Imagens:** exporta arte ASCII em TXT e imagem PNG.
-- **GIFs:** preserva a animação e exporta TXT, PNG e GIF.
-- **Vídeos:** gera TXT, PNG e MP4, mantendo o áudio original quando disponível.
-- **Visual:** preto e branco, cores originais ou verde Matrix.
-- **Personalização:** diferentes conjuntos de caracteres, conjunto personalizado, largura de saída e FPS de vídeo.
-- **Prévia animada:** GIFs e vídeos são reproduzidos em loop no terminal; pressione **ENTER** ou **Q** para sair.
-- **Menu animado:** caveira ASCII em movimento; também aceita um GIF personalizado em `assets/skull.gif`.
-
-## Tecnologias
-
-| Tecnologia | Função |
+| Tecnologia | Utilização |
 |---|---|
 | Python | Aplicação, interface e fluxo de conversão |
-| Cython e C | Núcleo nativo para mapear pixels em caracteres |
+| Cython / C | Núcleo nativo para mapear pixels em caracteres |
 | OpenCV / C++ | Redimensionamento acelerado de imagens e quadros |
-| NumPy | Processamento vetorizado e alternativa ao núcleo nativo |
+| NumPy | Processamento vetorizado e alternativa de compatibilidade |
 | Pillow | Leitura, transformação e exportação de imagens |
 | FFmpeg / FFprobe | Extração de quadros e geração de vídeos |
 | ANSI 256 cores | Renderização colorida no terminal |
 
-OpenCV e o núcleo C/Cython são aceleradores opcionais. O programa continua funcionando com Pillow e NumPy quando eles não estão disponíveis.
+> **Nota:** OpenCV e o núcleo C/Cython são aceleradores opcionais. O programa mantém um modo de compatibilidade com Pillow e NumPy.
 
-## Requisitos
+## 📋 Requisitos
 
 - Python **3.10 ou superior**.
-- Pillow e NumPy (instalados por `requirements.txt`).
-- FFmpeg e FFprobe para conversão e prévia de vídeos.
-- Compilador C para ativar o núcleo C/Cython.
-- OpenCV opcional para o redimensionamento acelerado em C++.
+- Git (ou o arquivo ZIP do projeto).
+- FFmpeg e FFprobe para trabalhar com vídeos.
+- Compilador C para compilar o núcleo C/Cython.
+- OpenCV é opcional.
 
-## Instalação
+---
 
-### Android — Termux
+# 📦 Instalação
 
-> **Importante:** no Android, instale e execute o projeto dentro da área privada do Termux (`$HOME`). Não compile a extensão `.so` diretamente em `Downloads` ou `/storage/emulated/0`: o Android pode bloquear o carregamento de bibliotecas nativas nesse armazenamento compartilhado.
+Escolha o sistema operacional e siga os passos. Os comandos abaixo partem de uma instalação limpa.
 
-1. No Termux, atualize os pacotes e instale as dependências:
+## 🪟 Windows 10/11
+
+### 1. Instale os programas necessários
+
+- **Python 3.10+:** https://www.python.org/downloads/
+  - Durante a instalação, marque **Add Python to PATH**.
+- **FFmpeg:** https://ffmpeg.org/download.html
+  - Instale uma distribuição para Windows e adicione a pasta `bin` do FFmpeg ao `PATH`.
+- **Git:** https://git-scm.com/download/win
+- **Microsoft C++ Build Tools:** https://visualstudio.microsoft.com/visual-cpp-build-tools/
+  - Para compilar o núcleo nativo, selecione as ferramentas de desenvolvimento C++.
+
+Feche e abra novamente o terminal depois de alterar o PATH. Confira:
+
+```powershell
+py --version
+git --version
+ffmpeg -version
+ffprobe -version
+```
+
+### 2. Baixe o projeto
+
+**Opção A — Git:**
+
+```powershell
+git clone https://github.com/Henrique-Oliveira-dos-Santos/PIXEL2ASCII.git
+cd PIXEL2ASCII
+```
+
+**Opção B — ZIP:** abra o repositório no GitHub, clique em **Code → Download ZIP**, extraia o arquivo e abra o PowerShell dentro da pasta `PIXEL2ASCII`.
+
+### 3. Crie o ambiente e instale as dependências
+
+```powershell
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+py -m pip install --upgrade pip setuptools wheel
+py -m pip install -r requirements.txt
+```
+
+Se o PowerShell bloquear a ativação do ambiente, use esta alternativa apenas na sessão atual:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.venv\Scripts\Activate.ps1
+```
+
+### 4. Instale os componentes opcionais e inicie
+
+```powershell
+py -m pip install opencv-python-headless
+py -m pip install -e .
+py main.py
+```
+
+O OpenCV é opcional. Se preferir não instalá-lo, basta executar a instalação editável e iniciar o programa:
+
+```powershell
+py -m pip install -e .
+py main.py
+```
+
+## 🐧 Linux
+
+Os comandos abaixo são para **Debian, Ubuntu e derivados**.
+
+### 1. Instale as dependências do sistema
+
+```bash
+sudo apt update
+sudo apt install -y git python3 python3-venv python3-pip python3-dev build-essential ffmpeg
+```
+
+Confira:
+
+```bash
+python3 --version
+git --version
+ffmpeg -version
+ffprobe -version
+```
+
+### 2. Baixe o projeto
+
+**Opção A — Git:**
+
+```bash
+git clone https://github.com/Henrique-Oliveira-dos-Santos/PIXEL2ASCII.git
+cd PIXEL2ASCII
+```
+
+**Opção B — ZIP:** baixe o ZIP pelo botão **Code → Download ZIP** no GitHub, extraia e entre na pasta do projeto.
+
+### 3. Crie o ambiente virtual e instale
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip setuptools wheel
+python -m pip install -r requirements.txt
+```
+
+### 4. Instale os aceleradores opcionais e execute
+
+```bash
+python -m pip install opencv-python-headless
+python -m pip install -e .
+python main.py
+```
+
+Para executar sem OpenCV, pule a primeira linha. O modo de compatibilidade continuará disponível.
+
+## 📱 Android — Termux
+
+> **Importante:** compile e execute o projeto dentro da área privada do Termux (`$HOME`). Não compile a extensão nativa `.so` diretamente em `/storage/emulated/0` ou em `Downloads`: o Android pode impedir o carregamento de bibliotecas nativas nesse armazenamento compartilhado.
+
+### 1. Prepare o Termux
+
+Use uma versão atualizada do Termux. Abra o aplicativo e execute:
 
 ```bash
 pkg update && pkg upgrade -y
-pkg install python python-numpy python-pillow ffmpeg unzip clang make -y
+pkg install -y git python python-numpy python-pillow ffmpeg clang make binutils
 termux-setup-storage
 ```
 
-2. Extraia o ZIP diretamente na pasta privada do Termux:
+Quando o Android pedir permissão para acessar arquivos, permita.
+
+### 2. Baixe o projeto
+
+**Opção A — Git (recomendada):**
 
 ```bash
 mkdir -p "$HOME/projects"
-unzip "$HOME/storage/downloads/PIXEL2ASCII-v1.2.0.zip" -d "$HOME/projects"
-cd "$HOME/projects/PIXEL2ASCII"
+cd "$HOME/projects"
+git clone https://github.com/Henrique-Oliveira-dos-Santos/PIXEL2ASCII.git
+cd PIXEL2ASCII
 ```
 
-3. Instale as dependências Python e compile o núcleo nativo:
+**Opção B — ZIP:**
+
+Baixe o ZIP do repositório pelo GitHub e deixe-o na pasta Downloads. Depois, no Termux:
 
 ```bash
-python -m pip install setuptools wheel
+mkdir -p "$HOME/projects"
+unzip "$HOME/storage/downloads/PIXEL2ASCII-main.zip" -d "$HOME/projects"
+cd "$HOME/projects/PIXEL2ASCII-main"
+```
+
+Se o nome do ZIP ou da pasta extraída for diferente, ajuste o caminho do comando.
+
+### 3. Instale as dependências Python
+
+```bash
+python -m pip install --upgrade setuptools wheel
 python -m pip install -r requirements.txt
+```
+
+### 4. Compile o núcleo nativo
+
+```bash
 export CC=clang
 python -m pip install -e . --no-build-isolation
 ```
 
-4. (Opcional) Instale o OpenCV do repositório X11 do Termux para habilitar o redimensionamento C++:
+Se a compilação nativa falhar, o programa ainda pode funcionar pelo modo de compatibilidade com Python/NumPy.
+
+### 5. (Opcional) Instale OpenCV/C++
+
+O OpenCV é opcional e pode exigir o repositório X11 do Termux:
 
 ```bash
-pkg install x11-repo -y
+pkg install -y x11-repo
 pkg update
-pkg install opencv opencv-python -y
+pkg install -y opencv opencv-python
 python -c "import cv2; print(cv2.__version__)"
 ```
 
-5. Confira os aceleradores e inicie:
+Se o pacote não estiver disponível para a sua instalação do Termux, pule esta etapa.
+
+### 6. Inicie o PIXEL2ASCII
 
 ```bash
 python -c "from pixel2ascii.converter import backend_description; print(backend_description())"
@@ -121,99 +276,69 @@ cd "$HOME/projects/PIXEL2ASCII"
 python main.py
 ```
 
-Se o OpenCV não estiver instalado, ele não aparecerá na descrição dos aceleradores. Se o núcleo nativo não compilar, o PIXEL2ASCII continua funcionando com NumPy/Python.
+---
 
-### Linux
+## 🎮 Como usar
 
-Em Debian/Ubuntu, instale Python, compilador e FFmpeg:
-
-```bash
-sudo apt update
-sudo apt install python3 python3-venv python3-pip python3-dev build-essential ffmpeg
-```
-
-Na pasta do projeto:
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m pip install opencv-python-headless  # opcional
-python -m pip install -e .
-python main.py
-```
-
-### Windows
-
-1. Instale Python 3.10 ou superior e marque **Add Python to PATH**.
-2. Instale o FFmpeg completo (com `ffmpeg` e `ffprobe`) e adicione a pasta `bin` ao PATH.
-3. Para compilar o núcleo C, instale o **Microsoft C++ Build Tools** com as ferramentas de desenvolvimento C++.
-4. Abra o PowerShell na pasta do projeto e execute:
-
-```powershell
-py -m venv .venv
-.venv\Scripts\Activate.ps1
-py -m pip install -r requirements.txt
-py -m pip install opencv-python-headless  # opcional
-py -m pip install -e .
-py main.py
-```
-
-## Como usar
-
-1. Execute `python main.py`.
-2. Escolha **imagem**, **GIF**, **vídeo** ou detecção automática.
-3. Informe o caminho do arquivo ou de uma pasta.
-4. Selecione preto e branco, colorido ou Matrix.
+1. Inicie o programa com `python main.py`.
+2. Escolha imagem, GIF, vídeo ou detecção automática.
+3. Informe o caminho do arquivo ou da pasta.
+4. Selecione o modo preto e branco, colorido ou Matrix.
 5. Escolha o conjunto de caracteres e a largura da arte.
-6. Para vídeos, escolha o FPS (padrão 30; máximo 60).
-7. Escolha a pasta de saída ou pressione ENTER para usar `exports/`.
-8. Depois da conversão, escolha se deseja abrir a prévia no terminal.
+6. Para vídeos, configure o FPS (padrão 30; máximo 60).
+7. Escolha a pasta de saída ou pressione **ENTER** para usar `exports/`.
+8. Ao terminar, escolha se deseja reproduzir a prévia animada no terminal.
 
-Os arquivos exportados são gravados em `exports/` por padrão.
+Por padrão, os arquivos gerados ficam na pasta `exports/`.
 
-## Caveira personalizada
+## 💀 Caveira personalizada
 
-Para usar uma animação própria no menu, coloque o arquivo GIF em:
+Coloque um GIF com a animação desejada neste caminho:
 
 ```text
 assets/skull.gif
 ```
 
-O programa amostra até 80 quadros do GIF, converte-os para ASCII e repete a animação enquanto o menu estiver aberto. Sem esse arquivo, usa a caveira procedural incluída no código.
+O programa utiliza os quadros do GIF para montar a animação ASCII do menu. Se o arquivo não existir, a caveira procedural incluída no projeto será utilizada.
 
-## Desempenho
+## ⚡ Desempenho
 
-O PIXEL2ASCII combina pré-processamento em C++ (quando o OpenCV está instalado) com o núcleo C gerado pelo Cython. O modo de compatibilidade usa NumPy/Python.
+O projeto combina pré-processamento em C++ (quando OpenCV está instalado) com o núcleo C gerado pelo Cython. No modo de compatibilidade, utiliza NumPy/Python.
 
-Em microbenchmarks realizados durante o desenvolvimento, a conversão de uma imagem de 1920×1080 para 120 colunas levou aproximadamente **9,65 ms por quadro** com OpenCV Lanczos4 + Cython/C, contra **24,21 ms** com Pillow Lanczos + NumPy naquele computador. Isso representa cerca de **2,5× nessa medição específica**; não é uma promessa de FPS no celular. O resultado real depende do aparelho, resolução, terminal e mídia utilizada.
+Em um microbenchmark realizado durante o desenvolvimento, uma imagem de 1920×1080 convertida para 120 colunas levou aproximadamente **9,65 ms por quadro** com OpenCV Lanczos4 + Cython/C, contra **24,21 ms** com Pillow Lanczos + NumPy naquele computador. Isso equivale a cerca de **2,5× naquela medição específica**; o resultado varia conforme aparelho, sistema, resolução e mídia.
 
-Para celulares, comece com uma largura entre 60 e 80 caracteres. A prévia animada é limitada a 30 FPS e até 900 quadros para equilibrar fluidez e consumo de memória.
+Em celulares, comece com largura entre 60 e 80 caracteres. A prévia animada é limitada para equilibrar fluidez e consumo de memória.
 
-## Testes
+## 🧪 Testes
 
-Execute os testes automatizados com:
+Com o ambiente virtual ativado, execute:
 
+**Windows:**
+```powershell
+py -m unittest discover -s tests -v
+```
+
+**Linux / Termux:**
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-Os testes cobrem conversão de imagem, modos de cor, compatibilidade do núcleo nativo, exportação de GIF, prévia em loop e animação da caveira.
+Os testes cobrem conversão de imagens, modos de cor, compatibilidade do núcleo nativo, exportação de GIF, prévia em loop e animação da caveira.
 
-## Estrutura do projeto
+## 🗂️ Estrutura do projeto
 
 ```text
 PIXEL2ASCII/
 ├── .github/workflows/tests.yml
 ├── assets/
-│   └── previews/                 # Demonstrações do projeto
+│   └── previews/
 ├── pixel2ascii/
-│   ├── _fastcore.pyx             # Código-fonte Cython
-│   ├── _fastcore.c               # C gerado para compilação
-│   ├── app.py                    # Interface e menu
-│   ├── converter.py              # Conversão de pixels em ASCII
-│   ├── media.py                  # Imagens, GIFs, vídeos e prévias
-│   └── terminal.py               # Interface e animações do terminal
+│   ├── _fastcore.pyx
+│   ├── _fastcore.c
+│   ├── app.py
+│   ├── converter.py
+│   ├── media.py
+│   └── terminal.py
 ├── tests/
 ├── exports/
 ├── main.py
@@ -222,15 +347,18 @@ PIXEL2ASCII/
 └── requirements.txt
 ```
 
-## Licença e uso
+## 📄 Licença e uso
 
-Uso pessoal e educacional. O projeto utiliza bibliotecas e ferramentas externas; cada uma mantém seus próprios termos e licenças.
+Projeto de uso pessoal e educacional. As bibliotecas e ferramentas de terceiros utilizadas mantêm suas próprias licenças e condições de uso.
 
 ---
 
 <div align="center">
 
-**PIXEL2ASCII v1.2.0**  
+**PIXEL2ASCII v1.2.0**
+
 Desenvolvido por **Henrique Oliveira dos Santos**.
+
+[Repositório no GitHub](https://github.com/Henrique-Oliveira-dos-Santos/PIXEL2ASCII)
 
 </div>
